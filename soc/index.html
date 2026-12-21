@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC | Official Website Launch</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 45%,
+      rgba(220, 0, 20, 0.17), transparent 45%);
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.logo {
+    font-size: 65px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin-bottom: 8px;
+}
+
+.logo span {
+    color: #ed1c24;
+}
+
+.brand {
+    font-size: 12px;
+    letter-spacing: 8px;
+    color: #aaa;
+    margin-bottom: 65px;
+}
+
+.line {
+    width: 55px;
+    height: 4px;
+    background: #ed1c24;
+    margin: 0 auto 25px;
+    border-radius: 5px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    color: #ed1c24;
+}
+
+.description {
+    color: #aaa;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 38px;
+}
+
+.launch-btn {
+    position: relative;
+    display: inline-block;
+    padding: 19px 42px;
+    background: #ed1c24;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 0 25px rgba(237, 28, 36, 0.25);
+}
+
+.launch-btn:hover {
+    background: white;
+    color: #ed1c24;
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(237, 28, 36, 0.5);
+}
+
+.launch-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.status {
+    margin-top: 28px;
+    font-size: 12px;
+    color: #777;
+    letter-spacing: 2px;
+}
+
+.footer {
+    margin-top: 75px;
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* Launch notification */
+
+.toast {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translate(-50%, -120px);
+    background: #151515;
+    border: 1px solid #ed1c24;
+    border-left: 5px solid #ed1c24;
+    padding: 18px 25px;
+    border-radius: 8px;
+    width: min(90%, 420px);
+    text-align: left;
+    opacity: 0;
+    transition: 0.4s ease;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.toast strong {
+    display: block;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.toast p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .logo {
+        font-size: 52px;
+    }
+
+    .brand {
+        margin-bottom: 50px;
+    }
+
+    .launch-btn {
+        padding: 17px 25px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="toast" id="toast">
+    <strong>✓ Launch Successful!</strong>
+    <p>Your website is Successfully Launched.</p>
+</div>
+
+<main class="container">
+
+    <div class="logo">SOC<span>.</span></div>
+
+    <div class="brand">SAVE OUR CAR</div>
+
+    <div class="line"></div>
+
+    <h1>
+        THE FUTURE<br>
+        OF <span>SMART</span><br>
+        PARKING.
+    </h1>
+
+    <p class="description">
+        A smarter way to connect vehicle owners.
+        One scan. One notification. A better
+        parking communication experience.
+    </p>
+
+    <button class="launch-btn" id="launchBtn"
+            onclick="launchWebsite()">
+        🚀 LAUNCH WEBSITE
+    </button>
+
+    <div class="status">
+        OFFICIAL WEBSITE LAUNCH
+    </div>
+
+    <div class="footer">
+        © 2026 SOC. SAVE OUR CAR. ALL RIGHTS RESERVED.
+    </div>
+
+</main>
+
+<script>
+function launchWebsite() {
+
+    const button = document.getElementById("launchBtn");
+
+    button.disabled = true;
+    button.innerHTML = "LAUNCHING...";
+
+    // Display launch notification
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+
+    // Redirect to official SOC website
+    setTimeout(() => {
+        window.location.href =
+        "https://saveourcar.com/?soc_launch=1";
+    }, 1800);
+}
+</script>
+
+</body>
+
+<script>
+(function () {
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    if (params.get("soc_launch") === "1") {
+
+        // Remove the launch parameter from URL
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname +
+            window.location.hash
+        );
+
+        // Create notification
+        const notification = document.createElement("div");
+
+        notification.innerHTML = `
+            <div style="font-size:20px;margin-bottom:8px;">
+                ✓ Launch Successful!
+            </div>
+            <div style="font-size:14px;">
+                Your website is Successfully Launched.
+            </div>
+        `;
+
+        notification.style.cssText = `
+            position:fixed;
+            top:25px;
+            left:50%;
+            transform:translateX(-50%);
+            background:#111;
+            color:#fff;
+            border:1px solid #ed1c24;
+            border-left:5px solid #ed1c24;
+            padding:18px 25px;
+            border-radius:8px;
+            z-index:999999;
+            font-family:Arial,sans-serif;
+            box-shadow:0 5px 30px #0008;
+            width:min(90%,380px);
+            text-align:center;
+            opacity:0;
+            transition:opacity .4s ease;
+        `;
+
+        document.body.appendChild(notification);
+
+        requestAnimationFrame(() => {
+            notification.style.opacity = "1";
+        });
+
+        setTimeout(() => {
+            notification.style.opacity = "0";
+            setTimeout(() => notification.remove(), 500);
+        }, 4500);
+    }
+
+})();
+</script>
+
+</html>
+
